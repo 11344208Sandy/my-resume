@@ -11,6 +11,10 @@
             --bg-overlay-1: rgba(0, 138, 255, 0.28);
             --bg-overlay-2: rgba(171, 92, 255, 0.22);
             --glass-light: rgba(255, 255, 255, 0.12);
+            --surface-1: rgba(255, 255, 255, 0.12);
+            --surface-2: rgba(255, 255, 255, 0.08);
+            --surface-strong: rgba(255, 255, 255, 0.18);
+            --nav-bg: rgba(5, 7, 15, 0.72);
             --glass-border: rgba(255, 255, 255, 0.26);
             --text-primary: #ffffff;
             --text-secondary: #b8c2d4;
@@ -23,6 +27,7 @@
             --container-width: 1200px;
             --container-padding: 40px;
             --section-gap: 60px;
+            --about-text: var(--text-primary);
         }
 
         /* ========== Reset & Base ========== */
@@ -64,8 +69,8 @@
         /* ========== Glass Effect Utility ========== */
         .glass {
             backdrop-filter: blur(24px);
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.26);
+            background: var(--surface-1);
+            border: 1px solid var(--glass-border);
             border-radius: 28px;
             box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
             transition: var(--transition);
@@ -73,14 +78,14 @@
 
         .glass:hover {
             transform: translateY(-6px);
-            background: rgba(255, 255, 255, 0.18);
+            background: var(--surface-strong);
             border-color: rgba(255, 255, 255, 0.32);
             box-shadow: 0 34px 90px rgba(0, 0, 0, 0.22);
         }
 
         .glass-sm {
             backdrop-filter: blur(18px);
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--surface-2);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 16px;
         }
@@ -125,7 +130,7 @@
             flex-direction: column;
             gap: 1rem;
             padding: 1rem;
-            background: rgba(5, 7, 15, 0.72);
+            background: var(--nav-bg);
             border: 1px solid rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(24px);
             border-radius: 32px;
@@ -136,7 +141,7 @@
             width: 14px;
             height: 14px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.18);
+            background: var(--surface-1);
             cursor: pointer;
             transition: var(--transition);
             border: 1px solid rgba(255, 255, 255, 0.28);
@@ -158,7 +163,7 @@
             top: 0;
             left: 0;
             right: 0;
-            background: rgba(10, 10, 16, 0.82);
+            background: var(--nav-bg);
             backdrop-filter: blur(24px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.14);
             padding: 1rem 2rem;
@@ -175,7 +180,7 @@
         .nav-mobile-item {
             padding: 0.5rem 1rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--surface-2);
             border: 1px solid rgba(255, 255, 255, 0.18);
             color: var(--text-secondary);
             cursor: pointer;
@@ -203,7 +208,7 @@
             padding: 0.75rem 1rem;
             margin: 1rem auto 0;
             width: min(100%, calc(var(--container-width) + 80px));
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--surface-2);
             border: 1px solid rgba(255, 255, 255, 0.22);
             backdrop-filter: blur(24px);
             border-radius: 999px;
@@ -226,7 +231,7 @@
             padding: 0.55rem 1rem;
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.18);
-            background: rgba(255, 255, 255, 0.12);
+            background: var(--surface-1);
             color: var(--text-primary);
             cursor: pointer;
             transition: var(--transition);
@@ -234,7 +239,7 @@
             white-space: nowrap;
         }
         .control-btn:hover {
-            background: rgba(255, 255, 255, 0.18);
+            background: var(--surface-strong);
             transform: translateY(-1px);
         }
         .hero-tagline .hero-typing {
@@ -247,7 +252,12 @@
             --text-primary: #111827;
             --text-secondary: #4b5563;
             --glass-light: rgba(255,255,255,0.84);
-            --glass-border: rgba(255,255,255,0.65);
+            --glass-border: rgba(0, 0, 0, 0.06);
+            --surface-1: rgba(255, 255, 255, 0.90);
+            --surface-2: rgba(255, 255, 255, 0.70);
+            --surface-strong: rgba(0, 0, 0, 0.06);
+            --nav-bg: rgba(255, 255, 255, 0.92);
+            --about-text: #6b7280;
             --accent-blue: #2563eb;
             --accent-blue-light: #60a5fa;
             --accent-purple: #7c3aed;
@@ -266,7 +276,7 @@
             padding: 0.65rem 1rem;
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.18);
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--surface-2);
             color: var(--text-primary);
             text-decoration: none;
             font-size: 0.92rem;
@@ -275,7 +285,7 @@
         }
 
         .toc-link:hover {
-            background: rgba(255, 255, 255, 0.18);
+            background: var(--surface-strong);
             transform: translateY(-1px);
         }
 
@@ -371,9 +381,21 @@
 
         .about-text p {
             margin-bottom: 1.5rem;
-            color: var(--text-secondary);
+            color: var(--about-text);
             line-height: 1.8;
             font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        /* make About column match other glass cards */
+        .about-text {
+            padding: 2rem;
+            border-radius: 28px;
+            background: var(--surface-1);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(24px);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
+            transition: var(--transition);
         }
 
         .about-info-card {
@@ -410,7 +432,7 @@
         }
 
         .skill-group {
-            background: rgba(255, 255, 255, 0.12);
+            background: var(--surface-1);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 24px;
             padding: 1.5rem;
@@ -423,7 +445,7 @@
             transform: translateY(-6px);
             box-shadow: 0 32px 76px rgba(0, 0, 0, 0.22);
             border-color: rgba(255, 255, 255, 0.24);
-            background: rgba(255, 255, 255, 0.18);
+            background: var(--surface-strong);
         }
 
         .skill-group-title {
@@ -444,7 +466,7 @@
 
         .tag {
             padding: 0.55rem 1rem;
-            background: rgba(255, 255, 255, 0.12);
+            background: var(--surface-1);
             border: 1px solid rgba(255, 255, 255, 0.24);
             border-radius: 999px;
             color: var(--text-primary);
@@ -455,7 +477,7 @@
         }
 
         .tag:hover {
-             background: rgba(255, 255, 255, 0.22);
+             background: var(--surface-strong);
              border-color: rgba(0, 132, 255, 0.45);
              color: var(--text-primary);
              transform: translateY(-2px);
@@ -612,7 +634,7 @@
             align-items: center;
             transition: var(--transition);
             animation: fadeInUp 0.6s ease-out;
-            background: rgba(255, 255, 255, 0.12);
+            background: var(--surface-1);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 28px;
             backdrop-filter: blur(24px);
@@ -621,7 +643,7 @@
 
         .award-card:hover {
             transform: translateY(-8px);
-            background: rgba(255, 255, 255, 0.18);
+            background: var(--surface-strong);
             border-color: rgba(255, 255, 255, 0.28);
             box-shadow: 0 32px 78px rgba(0, 0, 0, 0.22);
         }
@@ -664,7 +686,7 @@
             flex-direction: column;
             transition: var(--transition);
             animation: fadeInUp 0.6s ease-out;
-            background: rgba(255, 255, 255, 0.12);
+            background: var(--surface-1);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 28px;
             backdrop-filter: blur(24px);
@@ -673,7 +695,7 @@
 
         .project-card:hover {
             transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.18);
+            background: var(--surface-strong);
             border-color: rgba(255, 255, 255, 0.26);
             box-shadow: 0 34px 88px rgba(0, 0, 0, 0.24);
         }
@@ -798,7 +820,7 @@
             text-decoration: none;
             transition: var(--transition);
             border: 1px solid rgba(255, 255, 255, 0.22);
-            background: rgba(255, 255, 255, 0.12);
+            background: var(--surface-1);
             backdrop-filter: blur(24px);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
         }
@@ -818,7 +840,7 @@
         }
 
         .contact-btn.github {
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--surface-2);
         }
 
         .contact-btn.github:hover {
