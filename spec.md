@@ -23,12 +23,15 @@
 ### 2.2 Liquid Glass 設計元素
 ```css
 /* 基礎玻璃效果 */
-backdrop-filter: blur(20px);
-background: rgba(255, 255, 255, 0.1);
-border: 1px solid rgba(255, 255, 255, 0.2);
-border-radius: 20px;
-box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+backdrop-filter: blur(24px);
+background: rgba(255, 255, 255, 0.12);
+border: 1px solid rgba(255, 255, 255, 0.26);
+border-radius: 24px;
+box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
 ```
+- 背景使用兩個 radial-gradient 光暈：深藍到紫粉，慢慢漂浮並帶輕微視差效果。
+- 卡片 hover 時應有柔光浮起效果，畫面更具層次感。
+- Timeline 應採用左側垂直軸、圓點與發光效果，提升 Apple 風格質感。
 
 ### 2.3 排版
 - **標題字體**：系統字體棧（-apple-system, BlinkMacSystemFont, Segoe UI）

@@ -7,19 +7,19 @@
     <style>
         /* ========== CSS Variables ========== */
         :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: rgba(255, 255, 255, 0.05);
-            --glass-light: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
+            --bg-primary: #05070f;
+            --bg-overlay-1: rgba(0, 138, 255, 0.28);
+            --bg-overlay-2: rgba(171, 92, 255, 0.22);
+            --glass-light: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.26);
             --text-primary: #ffffff;
-            --text-secondary: #b0b0b0;
+            --text-secondary: #b8c2d4;
             --accent-blue: #0084FF;
             --accent-blue-light: #00A6FF;
             --accent-purple: #9B3DFF;
             --accent-purple-light: #B366FF;
             --gradient-main: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
-            
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.32s cubic-bezier(0.4, 0, 0.2, 1);
             --container-width: 1200px;
             --container-padding: 40px;
             --section-gap: 60px;
@@ -37,27 +37,52 @@
         }
 
         body {
+            position: relative;
+            min-height: 100vh;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
-            background: var(--bg-primary);
+            background: radial-gradient(circle at 20% 20%, rgba(6, 22, 53, 0.95), transparent 20%),
+                        radial-gradient(circle at 85% 80%, rgba(128, 38, 255, 0.16), transparent 24%),
+                        var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 15% 18%, var(--bg-overlay-1), transparent 18%),
+                        radial-gradient(circle at 80% 78%, var(--bg-overlay-2), transparent 24%);
+            opacity: 0.95;
+            animation: drift 18s ease-in-out infinite;
+            mix-blend-mode: screen;
+            z-index: 0;
+        }
+
         /* ========== Glass Effect Utility ========== */
         .glass {
-            backdrop-filter: blur(20px);
-            background: var(--glass-light);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(24px);
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: 28px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
+            transition: var(--transition);
+        }
+
+        .glass:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.32);
+            box-shadow: 0 34px 90px rgba(0, 0, 0, 0.22);
         }
 
         .glass-sm {
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
+            backdrop-filter: blur(18px);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 16px;
         }
 
         /* ========== Container & Sections ========== */
@@ -98,24 +123,32 @@
             z-index: 1000;
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(5, 7, 15, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(24px);
+            border-radius: 32px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
         }
 
         .nav-toc-item {
-            width: 12px;
-            height: 12px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.18);
             cursor: pointer;
             transition: var(--transition);
-            border: 2px solid transparent;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
         }
 
         .nav-toc-item:hover,
         .nav-toc-item.active {
             background: var(--accent-blue);
-            transform: scale(1.3);
-            border-color: var(--accent-purple);
+            transform: scale(1.25);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 0 0 8px rgba(0, 132, 255, 0.15);
         }
 
         /* Mobile Nav */
@@ -125,9 +158,9 @@
             top: 0;
             left: 0;
             right: 0;
-            background: rgba(10, 10, 10, 0.9);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 10, 16, 0.82);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
             padding: 1rem 2rem;
             z-index: 999;
         }
@@ -141,9 +174,9 @@
 
         .nav-mobile-item {
             padding: 0.5rem 1rem;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             color: var(--text-secondary);
             cursor: pointer;
             white-space: nowrap;
@@ -153,8 +186,97 @@
 
         .nav-mobile-item:hover,
         .nav-mobile-item.active {
-            background: var(--accent-blue);
+            background: rgba(0, 132, 255, 0.2);
             color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .toc-bar {
+            position: sticky;
+            top: 16px;
+            z-index: 1001;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            overflow-x: auto;
+            padding: 0.75rem 1rem;
+            margin: 1rem auto 0;
+            width: min(100%, calc(var(--container-width) + 80px));
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(24px);
+            border-radius: 999px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+            scrollbar-width: none;
+            flex-wrap: wrap;
+        }
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+        .top-controls {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .control-btn {
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-1px);
+        }
+        .hero-tagline .hero-typing {
+            display: inline-block;
+            min-height: 1.55em;
+            white-space: pre-wrap;
+        }
+        body.light-theme {
+            --bg-primary: #eef2ff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --glass-light: rgba(255,255,255,0.84);
+            --glass-border: rgba(255,255,255,0.65);
+            --accent-blue: #2563eb;
+            --accent-blue-light: #60a5fa;
+            --accent-purple: #7c3aed;
+            --accent-purple-light: #c4b5fd;
+        }
+
+        .toc-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .toc-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            padding: 0.65rem 1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .toc-link:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-1px);
         }
 
         /* ========== SECTION 1: HERO ========== */
@@ -255,7 +377,6 @@
         }
 
         .about-info-card {
-            class: glass;
             padding: 2rem;
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -289,11 +410,20 @@
         }
 
         .skill-group {
-            background: var(--glass-light);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 24px;
             padding: 1.5rem;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(24px);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.16);
+            transition: var(--transition);
+        }
+
+        .skill-group:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 32px 76px rgba(0, 0, 0, 0.22);
+            border-color: rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.18);
         }
 
         .skill-group-title {
@@ -313,10 +443,10 @@
         }
 
         .tag {
-            padding: 0.5rem 1rem;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 16px;
+            padding: 0.55rem 1rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
             color: var(--text-primary);
             font-size: 0.9rem;
             font-weight: 500;
@@ -325,11 +455,11 @@
         }
 
         .tag:hover {
-            background: var(--accent-blue);
-            border-color: var(--accent-blue);
-            color: var(--text-primary);
-            transform: translateY(-2px);
-        }
+             background: rgba(255, 255, 255, 0.22);
+             border-color: rgba(0, 132, 255, 0.45);
+             color: var(--text-primary);
+             transform: translateY(-2px);
+         }
 
         /* ========== SECTION 4: EDUCATION ========== */
         .timeline {
@@ -340,16 +470,18 @@
         .timeline::before {
             content: '';
             position: absolute;
-            left: 20px;
+            left: 24px;
             top: 0;
             bottom: 0;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
+            width: 4px;
+            background: linear-gradient(to bottom, rgba(0, 132, 255, 0.95), rgba(155, 61, 255, 0.9));
+            box-shadow: 0 0 20px rgba(0, 132, 255, 0.25);
+            border-radius: 999px;
         }
 
         .timeline-item {
             margin-bottom: 2.5rem;
-            margin-left: 60px;
+            margin-left: 76px;
             position: relative;
             animation: fadeInLeft 0.6s ease-out forwards;
             opacity: 0;
@@ -361,14 +493,14 @@
 
         .timeline-dot {
             position: absolute;
-            left: -50px;
+            left: -56px;
             top: 0;
             width: 24px;
             height: 24px;
-            background: var(--accent-blue);
-            border: 3px solid var(--bg-primary);
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border: 3px solid rgba(255, 255, 255, 0.24);
             border-radius: 50%;
-            box-shadow: 0 0 0 4px rgba(0, 132, 255, 0.2);
+            box-shadow: 0 0 0 6px rgba(0, 132, 255, 0.15);
         }
 
         .timeline-date {
@@ -473,7 +605,6 @@
         }
 
         .award-card {
-            class: glass;
             padding: 2rem;
             text-align: center;
             display: flex;
@@ -481,12 +612,18 @@
             align-items: center;
             transition: var(--transition);
             animation: fadeInUp 0.6s ease-out;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 28px;
+            backdrop-filter: blur(24px);
+            box-shadow: 0 22px 58px rgba(0, 0, 0, 0.16);
         }
 
         .award-card:hover {
             transform: translateY(-8px);
-            background: rgba(0, 132, 255, 0.15);
-            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: 0 32px 78px rgba(0, 0, 0, 0.22);
         }
 
         .award-emoji {
@@ -522,18 +659,23 @@
         }
 
         .project-card {
-            class: glass;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             transition: var(--transition);
             animation: fadeInUp 0.6s ease-out;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 28px;
+            backdrop-filter: blur(24px);
+            box-shadow: 0 22px 58px rgba(0, 0, 0, 0.16);
         }
 
         .project-card:hover {
-            transform: translateY(-12px);
-            background: rgba(155, 61, 255, 0.15);
-            border-color: var(--accent-purple);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.26);
+            box-shadow: 0 34px 88px rgba(0, 0, 0, 0.24);
         }
 
         .project-image {
@@ -655,8 +797,10 @@
             font-size: 1.8rem;
             text-decoration: none;
             transition: var(--transition);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            background: var(--glass-light);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(24px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
         }
 
         .contact-btn:hover {
@@ -740,15 +884,6 @@
 
             .nav-toc {
                 display: none;
-            }
-
-            .nav-mobile {
-                display: block;
-                padding-top: 2rem;
-            }
-
-            body {
-                padding-top: 100px;
             }
 
             .hero-name {
@@ -924,6 +1059,24 @@
     </style>
 </head>
 <body>
+    <!-- Sticky Top TOC -->
+    <nav class="toc-bar" aria-label="頁面導覽">
+        <div class="toc-links">
+            <a class="toc-link" href="#about" data-i18n="tocAbout">關於</a>
+            <a class="toc-link" href="#skills" data-i18n="tocSkills">技能</a>
+            <a class="toc-link" href="#education" data-i18n="tocEducation">學歷</a>
+            <a class="toc-link" href="#experience" data-i18n="tocExperience">經歷</a>
+            <a class="toc-link" href="#awards" data-i18n="tocAwards">獎項</a>
+            <a class="toc-link" href="#projects" data-i18n="tocProjects">作品</a>
+            <a class="toc-link" href="#contact" data-i18n="tocContact">聯絡</a>
+        </div>
+        <div class="top-controls">
+            <button id="themeToggle" class="control-btn" type="button">亮/暗</button>
+            <button id="pdfDownload" class="control-btn" type="button">下載 PDF</button>
+            <button id="langSwitch" class="control-btn" type="button">EN</button>
+        </div>
+    </nav>
+
     <!-- Navigation TOC (Desktop) -->
     <nav class="nav-toc" id="navToc">
         <div class="nav-toc-item active" data-section="hero"></div>
@@ -936,28 +1089,14 @@
         <div class="nav-toc-item" data-section="contact"></div>
     </nav>
 
-    <!-- Navigation (Mobile) -->
-    <nav class="nav-mobile" id="navMobile">
-        <div class="nav-mobile-items">
-            <div class="nav-mobile-item active" data-section="hero">首頁</div>
-            <div class="nav-mobile-item" data-section="about">關於</div>
-            <div class="nav-mobile-item" data-section="skills">技能</div>
-            <div class="nav-mobile-item" data-section="education">學歷</div>
-            <div class="nav-mobile-item" data-section="experience">經歷</div>
-            <div class="nav-mobile-item" data-section="awards">獎項</div>
-            <div class="nav-mobile-item" data-section="projects">作品</div>
-            <div class="nav-mobile-item" data-section="contact">聯絡</div>
-        </div>
-    </nav>
-
     <!-- ========== SECTION 1: HERO ========== -->
     <section id="hero">
         <div class="container">
             <div class="hero-content">
                 <div class="hero-avatar">👨‍💼</div>
                 <h1 class="hero-name">王小明</h1>
-                <p class="hero-title">AI 工程師</p>
-                <p class="hero-tagline">用深度學習驅動業務決策，探索 AI 在金融與決策中的無限可能</p>
+                <p class="hero-title" data-i18n="heroTitle">AI 工程師</p>
+                <p class="hero-tagline"><span class="hero-typing" data-text="用深度學習驅動業務決策，探索 AI 在金融與決策中的無限可能"></span></p>
                 <div class="hero-pills">
                     <span class="pill">AI/ML</span>
                     <span class="pill">FinTech</span>
@@ -971,14 +1110,13 @@
     <!-- ========== SECTION 2: ABOUT ========== -->
     <section id="about">
         <div class="container">
-            <h2 class="section-title"><span>👤</span> About Me</h2>
+            <h2 class="section-title"><span>👤</span> <span data-i18n="aboutTitle">About Me</span></h2>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;">
                 <div class="about-text">
-                    <p>大家好，我是王小明，一名充滿熱情的 AI 工程師。我在中原大學資訊管理系完成學位，期間累計 GPA 3.8/4.0，並獲得 3 次獎學金。</p>
-                    <p>我對機器學習、深度學習及其在金融科技領域的應用充滿熱情。過去的實習經歷讓我在模型開發、資料分析及實際業務問題解決中積累了豐富經驗。</p>
-                    <p>我相信技術應該為人類創造價值。無論是開發高效的推薦系統，還是構建風險評估模型，我都致力於用數據驅動決策，創造業務價值。</p>
+                    <p data-i18n="aboutP1">我是 Ken，中原資管系 112 學生，現在最愛的事就是把 AI 概念拉進 iOS 畫面裡。SwiftUI、MVVM 和 AI spec driven coding 不是口號，而是我會用來打造可運行作品的方式。完成 Memorize 卡牌比對、Landmark 地標介紹這兩個專案後，我最印象深刻的是那個把想法變成真實互動介面的 aha moment。</p>
+                    <p data-i18n="aboutP2">我相信 AI 最值錢的部分是它能不能被日常使用、能不能帶來真實效率，而不是只停留在模型評分上。我想加入重視 AI 產品開發、導入 AI 工具的科技團隊，或是那種把行動應用體驗當成第一線的團隊。身為熱衷把 AI 落地成 iOS 實作的人，我希望在一個能直接把 idea 變成 demo 的環境裡工作。</p>
                 </div>
-                <div class="glass" style="padding: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="glass about-info-card">
                     <div class="info-item">
                         <span class="info-label">📍 位置</span>
                         <span class="info-value">台北市</span>
@@ -1011,50 +1149,55 @@
     <!-- ========== SECTION 3: SKILLS ========== -->
     <section id="skills">
         <div class="container">
-            <h2 class="section-title"><span>💡</span> Skills</h2>
+            <h2 class="section-title"><span>💡</span> <span data-i18n="skillsTitle">Skills</span></h2>
             <div class="skills-container">
                 <div class="skill-group">
-                    <div class="skill-group-title">🔷 Backend & Data</div>
+                    <div class="skill-group-title">� 程式</div>
                     <div class="skill-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">FastAPI</span>
-                        <span class="tag">Django</span>
-                        <span class="tag">PostgreSQL</span>
-                        <span class="tag">Redis</span>
-                        <span class="tag">SQL</span>
+                        <span class="tag">Swift（熟練）</span>
+                        <span class="tag">Python（熟練）</span>
+                        <span class="tag">TypeScript（會用）</span>
+                        <span class="tag">SQL（會用）</span>
+                        <span class="tag">SwiftUI（熟練）</span>
                     </div>
                 </div>
                 <div class="skill-group">
-                    <div class="skill-group-title">🟢 Frontend & Mobile</div>
+                    <div class="skill-group-title">🤖 AI 協作工具</div>
                     <div class="skill-tags">
-                        <span class="tag">React</span>
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">Swift</span>
-                        <span class="tag">TailwindCSS</span>
-                        <span class="tag">HTML/CSS</span>
-                        <span class="tag">JavaScript</span>
+                        <span class="tag">GitHub Copilot（熟練）</span>
+                        <span class="tag">ChatGPT（熟練）</span>
+                        <span class="tag">Gemini（會用）</span>
+                        <span class="tag">Notion AI（會用）</span>
+                        <span class="tag">OpenAI API（會用）</span>
                     </div>
                 </div>
                 <div class="skill-group">
-                    <div class="skill-group-title">🟣 AI & Machine Learning</div>
+                    <div class="skill-group-title">📊 專案管理</div>
                     <div class="skill-tags">
-                        <span class="tag">PyTorch</span>
-                        <span class="tag">TensorFlow</span>
-                        <span class="tag">LangChain</span>
-                        <span class="tag">scikit-learn</span>
-                        <span class="tag">Pandas</span>
-                        <span class="tag">NumPy</span>
+                        <span class="tag">GitHub Projects（熟練）</span>
+                        <span class="tag">版本控制（熟練）</span>
+                        <span class="tag">CI/CD 流程（會用）</span>
+                        <span class="tag">PR review（熟練）</span>
+                        <span class="tag">專案看板（會用）</span>
                     </div>
                 </div>
                 <div class="skill-group">
-                    <div class="skill-group-title">🔶 DevOps & Tools</div>
+                    <div class="skill-group-title">🏢 語言</div>
                     <div class="skill-tags">
-                        <span class="tag">Docker</span>
-                        <span class="tag">Git</span>
-                        <span class="tag">AWS</span>
-                        <span class="tag">CI/CD</span>
-                        <span class="tag">Linux</span>
-                        <span class="tag">Jupyter</span>
+                        <span class="tag">中文（母語）</span>
+                        <span class="tag">英文（工作溝通）</span>
+                        <span class="tag">客語（會話）</span>
+                        <span class="tag">技術英文閱讀（熟練）</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-group-title">🌱 軟實力</div>
+                    <div class="skill-tags">
+                        <span class="tag">自主學習（熟練）</span>
+                        <span class="tag">跨域協作（熟練）</span>
+                        <span class="tag">產品思維（會用）</span>
+                        <span class="tag">校外服務志工（會用）</span>
+                        <span class="tag">實作導向（熟練）</span>
                     </div>
                 </div>
             </div>
@@ -1064,7 +1207,7 @@
     <!-- ========== SECTION 4: EDUCATION ========== -->
     <section id="education">
         <div class="container">
-            <h2 class="section-title"><span>🎓</span> Education</h2>
+            <h2 class="section-title"><span>🎓</span> <span data-i18n="educationTitle">Education</span></h2>
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
@@ -1103,7 +1246,7 @@
     <!-- ========== SECTION 5: EXPERIENCE ========== -->
     <section id="experience">
         <div class="container">
-            <h2 class="section-title"><span>💼</span> Experience</h2>
+            <h2 class="section-title"><span>💼</span> <span data-i18n="experienceTitle">Experience</span></h2>
             <div class="timeline" style="position: relative;">
                 <div style="position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));"></div>
                 
@@ -1117,10 +1260,10 @@
                         <div class="experience-date">2024.H1</div>
                     </div>
                     <ul class="experience-achievements">
-                        <li><strong>模型準確度提升 15%</strong> 透過數據增強及超參數優化</li>
-                        <li><strong>推論時間減少 40%</strong> 使用模型量化和硬體加速</li>
-                        <li><strong>帶領 3 名初級工程師</strong> 完成 Feature Engineering 模組</li>
-                        <li><strong>構建端到端 ML Pipeline</strong> 從資料收集到模型部署</li>
+                        <li><strong>規劃模型優化策略</strong> 使預測準確度提升 15%</li>
+                        <li><strong>優化推論流程</strong> 將平均延遲縮短 40%</li>
+                        <li><strong>帶領 3 名初級工程師</strong> 完成 1 個 Feature Engineering 模組</li>
+                        <li><strong>建立端到端 ML Pipeline</strong> 覆蓋資料收集、訓練與部署</li>
                     </ul>
                 </div>
 
@@ -1134,10 +1277,10 @@
                         <div class="experience-date">2023.H2</div>
                     </div>
                     <ul class="experience-achievements">
-                        <li><strong>開發風險評估模型</strong> 預測信用風險，召回率達 92%</li>
-                        <li><strong>年度成本節省 $50K</strong> 通過優化流程和自動化報表</li>
-                        <li><strong>產出 50+ 份分析報表</strong> 支持業務決策和策略制定</li>
-                        <li><strong>設計資料可視化儀表板</strong> 實時監控關鍵業務指標</li>
+                        <li><strong>建立風險評估模型</strong> 使召回率達 92%</li>
+                        <li><strong>設計自動化報表</strong> 每月節省 20 小時人工成本</li>
+                        <li><strong>產出 50+ 份分析報表</strong> 支援業務與策略會議</li>
+                        <li><strong>打造資料可視化儀表板</strong> 展示 5 個關鍵指標</li>
                     </ul>
                 </div>
 
@@ -1151,9 +1294,10 @@
                         <div class="experience-date">2022.H2</div>
                     </div>
                     <ul class="experience-achievements">
-                        <li><strong>完成 3 個數據分析項目</strong> 協助企業優化運營流程</li>
-                        <li><strong>撰寫技術文檔和使用者指南</strong> 提高團隊協作效率</li>
-                        <li><strong>學習企業級數據治理最佳實踐</strong></li>
+                        <li><strong>執行 3 個數據分析專案</strong> 提案優化企業運營流程</li>
+                        <li><strong>撰寫 8 份技術文檔</strong> 包含使用者指南與實作說明</li>
+                        <li><strong>協助整理 5 種數據治理標準</strong> 強化資料一致性</li>
+                        <li><strong>更新專案進度報告</strong> 週報頻率 1 次／週</li>
                     </ul>
                 </div>
             </div>
@@ -1163,7 +1307,7 @@
     <!-- ========== SECTION 6: AWARDS ========== -->
     <section id="awards">
         <div class="container">
-            <h2 class="section-title"><span>🏆</span> Awards</h2>
+            <h2 class="section-title"><span>🏆</span> <span data-i18n="awardsTitle">Awards</span></h2>
             <div class="awards-grid">
                 <div class="glass award-card">
                     <div class="award-emoji">🥇</div>
@@ -1190,7 +1334,7 @@
     <!-- ========== SECTION 7: PROJECTS ========== -->
     <section id="projects">
         <div class="container">
-            <h2 class="section-title"><span>📁</span> Projects</h2>
+            <h2 class="section-title"><span>📁</span> <span data-i18n="projectsTitle">Projects</span></h2>
             <div class="projects-grid">
                 <div class="glass project-card">
                     <div class="project-image">🤖</div>
@@ -1268,9 +1412,9 @@
     <!-- ========== SECTION 8: CONTACT ========== -->
     <section id="contact">
         <div class="container">
-            <h2 class="section-title" style="justify-content: center;"><span>📧</span> Get in Touch</h2>
+            <h2 class="section-title" style="justify-content: center;"><span>📧</span> <span data-i18n="contactTitle">Get in Touch</span></h2>
             <div class="contact-text">
-                <p>有任何問題或合作機會？歡迎透過以下方式聯繫我！</p>
+                <p data-i18n="contactBody">有任何問題或合作機會？歡迎透過以下方式聯繫我！</p>
             </div>
             <div class="contact-buttons">
                 <a href="mailto:your.email@example.com" class="contact-btn" title="Email">✉️</a>
@@ -1367,6 +1511,25 @@
 
         // Initialize
         updateActiveNav();
+
+        const heroTyping = document.querySelector('.hero-typing');
+        const themeToggle = document.getElementById('themeToggle');
+        const pdfDownload = document.getElementById('pdfDownload');
+        const langSwitch = document.getElementById('langSwitch');
+        const i18nNodes = document.querySelectorAll('[data-i18n]');
+        const translations = {
+            zh: {heroTyping:'用深度學習驅動業務決策，探索 AI 在金融與決策中的無限可能',tocAbout:'關於',tocSkills:'技能',tocEducation:'學歷',tocExperience:'經歷',tocAwards:'獎項',tocProjects:'作品',tocContact:'聯絡',heroTitle:'AI 工程師',aboutTitle:'About Me',aboutP1:'我是 Ken，中原資管系 112 學生，現在最愛的事就是把 AI 概念拉進 iOS 畫面裡。SwiftUI、MVVM 和 AI spec driven coding 不是口號，而是我會用來打造可運行作品的方式。完成 Memorize 卡牌比對、Landmark 地標介紹這兩個專案後，我最印象深刻的是那個把想法變成真實互動介面的 aha moment。',aboutP2:'我相信 AI 最值錢的部分是它能不能被日常使用、能不能帶來真實效率，而不是只停留在模型評分上。我想加入重視 AI 產品開發、導入 AI 工具的科技團隊，或是那種把行動應用體驗當成第一線的團隊。身為熱衷把 AI 落地成 iOS 實作的人，我希望在一個能直接把 idea 變成 demo 的環境裡工作。',skillsTitle:'Skills',educationTitle:'Education',experienceTitle:'Experience',awardsTitle:'Awards',projectsTitle:'Projects',contactTitle:'Get in Touch',contactBody:'有任何問題或合作機會？歡迎透過以下方式聯繫我！'},
+            en: {heroTyping:'Drive business impact with deep learning, building AI experiences for fintech and decision systems.',tocAbout:'About',tocSkills:'Skills',tocEducation:'Education',tocExperience:'Experience',tocAwards:'Awards',tocProjects:'Projects',tocContact:'Contact',heroTitle:'AI Engineer',aboutTitle:'About Me',aboutP1:'I am Ken, a 112-year IMS student who loves translating AI ideas into iOS interfaces. SwiftUI, MVVM, and AI spec driven coding are the tools I use to build runnable products. After shipping Memorize and Landmark, my biggest aha moment was seeing concepts become real interactive experiences.',aboutP2:'I believe AI is most valuable when it is usable and delivers real efficiency, not just model scores. I want to join a team that values AI product development, AI tooling, and mobile experience. As someone who enjoys turning AI into iOS apps, I want to build in an environment where ideas become demos quickly.',skillsTitle:'Skills',educationTitle:'Education',experienceTitle:'Experience',awardsTitle:'Awards',projectsTitle:'Projects',contactTitle:'Get in Touch',contactBody:'Have questions or collaboration ideas? Feel free to reach out through the options below!'}
+        };
+        let lang = 'zh';
+        let typeIndex = 0;
+        let typingTimer;
+        function startTyping(text){clearInterval(typingTimer);typeIndex=0;heroTyping.textContent='';typingTimer=setInterval(()=>{heroTyping.textContent=text.slice(0,++typeIndex);if(typeIndex>=text.length)clearInterval(typingTimer);},40);}
+        function applyLang(){i18nNodes.forEach(el=>el.textContent=translations[lang][el.dataset.i18n]||el.textContent);langSwitch.textContent=lang==='zh'?'EN':'中';startTyping(translations[lang].heroTyping);}
+        themeToggle.addEventListener('click',()=>document.body.classList.toggle('light-theme'));
+        pdfDownload.addEventListener('click',()=>window.print());
+        langSwitch.addEventListener('click',()=>{lang=lang==='zh'?'en':'zh';applyLang();});
+        applyLang();
     </script>
 </body>
 </html>
